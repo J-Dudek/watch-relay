@@ -8,6 +8,11 @@ updates:
     # Délai de carence : une version fraîchement publiée (donc éventuellement compromise) n'est pas proposée.
     cooldown:
       default-days: 7
+    ignore:
+      # Angular 22 (compiler-cli, build) et typescript-eslint 8 exigent typescript <6.1 :
+      # à lever quand ils acceptent TypeScript 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       angular:
         patterns: ['@angular/*', '@angular-devkit/*']

@@ -12,7 +12,7 @@
     "fast-check": "^4.11.0"
   },
   "dependencies": {
-    "@garmin/fitsdk": "^21.222.0",
-    "@zip.js/zip.js": "^2.25.0"
+    "@garmin/fitsdk": "^21.223.0",
+    "@zip.js/zip.js": "^2.25.1"
   }
 }
