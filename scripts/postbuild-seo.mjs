@@ -16,6 +16,7 @@ import {
   renderPage,
   resolveSiteUrl,
 } from './seo.mjs';
+import { staticContent } from './static-content.mjs';
 
 const dist = process.argv[2] ?? 'apps/web/dist/web/browser';
 const siteUrl = resolveSiteUrl(process.env);
@@ -24,7 +25,11 @@ const production = isProduction(process.env);
 const indexPath = join(dist, 'index.html');
 const indexHtml = readFileSync(indexPath, 'utf8');
 for (const route of ROUTES) {
-  writeFileSync(join(dist, route.file), renderPage(indexHtml, route, { siteUrl, production }));
+  const content = staticContent(route);
+  writeFileSync(
+    join(dist, route.file),
+    renderPage(indexHtml, route, { siteUrl, production, content }),
+  );
 }
 
 writeFileSync(join(dist, 'robots.txt'), buildRobots({ siteUrl, production }));

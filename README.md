@@ -189,7 +189,8 @@ Le site est une application, mais chaque page a une **vraie URL** indexable (`/`
 fragment `#`. Le build (`scripts/postbuild-seo.mjs`) produit :
 
 - un **fichier HTML par page** avec ses propres `<title>`, description, `canonical`, Open Graph et Twitter Card, et un
-  contenu `<noscript>` lisible sans JavaScript ; l'accueil porte un bloc **JSON-LD** `WebApplication` ;
+  contenu `<noscript>` lisible sans JavaScript, et le vrai texte de la page dans `<app-root>`
+  (`scripts/static-content.mjs`, d'après les messages de l'app ; Angular le remplace au démarrage) ; l'accueil porte un bloc **JSON-LD** `WebApplication` ;
 - **`sitemap.xml`** (URL absolues, `lastmod` = date du dernier commit) et **`robots.txt`** qui le référence ;
 - **`_redirects`** (chaque page servie par son fichier, URL inchangée) et **`404.html`** : une adresse inconnue renvoie une
   vraie 404 en `noindex`, pas une « soft 404 » ;

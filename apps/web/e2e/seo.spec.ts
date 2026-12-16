@@ -26,6 +26,7 @@ test('chaque page a une vraie URL, un titre, une description et un canonical pro
     expect(html).toContain(`property="og:image" content="${SITE}/og-image.png"`);
     expect(html).toContain('name="twitter:card"');
     expect(html).toContain('<noscript><h1>'); // contenu lisible sans JavaScript
+    expect(html).toMatch(/<app-root><header[\s\S]*<h2>/); // vrai texte de la page, avant Angular
   }
   expect(titles.size, 'titres uniques').toBe(PAGES.length);
 });
