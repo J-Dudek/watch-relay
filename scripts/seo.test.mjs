@@ -10,6 +10,7 @@ import {
   renderPage,
   resolveSiteUrl,
 } from './seo.mjs';
+import { staticContent } from './static-content.mjs';
 
 const INDEX = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>x</title><meta name="description" content="y"></head><body><app-root></app-root><noscript>js</noscript></body></html>`;
 
@@ -76,6 +77,22 @@ test('renderPage : le JSON-LD n’ouvre jamais de balise (échappement de <)', (
   const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
   assert.ok(!block.includes('<'));
   assert.doesNotThrow(() => JSON.parse(block));
+});
+
+test('contenu statique : le vrai texte de chaque page est dans <app-root>', () => {
+  const texts = ROUTES.map((route) => {
+    const html = renderPage(INDEX, route, {
+      siteUrl: 'https://x.fr',
+      production: true,
+      content: staticContent(route),
+    });
+    const root = /<app-root>([\s\S]*)<\/app-root>/.exec(html)?.[1] ?? '';
+    assert.match(root, /<h1>[^<]+<\/h1>/, route.path);
+    assert.ok(!root.includes('undefined'), route.path);
+    return root;
+  });
+  assert.equal(new Set(texts).size, ROUTES.length);
+  assert.ok(texts[1].includes('Mes données sont-elles envoyées quelque part ?'));
 });
 
 test('404 : noindex et lien de retour', () => {

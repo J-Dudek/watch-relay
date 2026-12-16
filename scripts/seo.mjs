@@ -47,7 +47,7 @@ export function isProduction(env) {
   return !env.CONTEXT || env.CONTEXT === 'production';
 }
 
-const esc = (s) =>
+export const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function absolute(siteUrl, path) {
@@ -96,9 +96,10 @@ export function jsonLdApplication(siteUrl) {
 
 /**
  * Déduit la page HTML d'une route à partir de `index.html` : titre, description, canonical,
- * Open Graph / Twitter, JSON-LD (accueil) et contenu `<noscript>` explicite.
+ * Open Graph / Twitter, JSON-LD (accueil), contenu `<noscript>` explicite et, si `content` est
+ * fourni, le contenu HTML initial de `<app-root>`.
  */
-export function renderPage(indexHtml, route, { siteUrl, production }) {
+export function renderPage(indexHtml, route, { siteUrl, production, content = '' }) {
   let html = indexHtml;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`);
   html = html.replace(
@@ -141,7 +142,7 @@ export function renderPage(indexHtml, route, { siteUrl, production }) {
     /<noscript>[\s\S]*?<\/noscript>/,
     `<noscript><h1>${esc(SITE_NAME)}</h1><p>${esc(route.description)} Cette application nécessite JavaScript.</p><p>${links}</p></noscript>`,
   );
-  return html;
+  return html.replace('<app-root></app-root>', () => `<app-root>${content}</app-root>`);
 }
 
 export function render404(stylesheet) {
